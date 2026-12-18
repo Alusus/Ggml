@@ -1,15 +1,15 @@
 import "Srl/Array";
 import "Srl/Memory";
 import "Apm";
-Apm.importPackage("Alusus/Ggml@0.2");
+Apm.importPackage("Alusus/Ggml@1.0");
 import "Srl/Memory";
 use Srl;
 use Ggml;
 
 func main() {
     // Initialize data of matrices to perform matrix multiplication
-    def rowsA: Int = 4;
-    def colsA: Int = 2;
+    var rowsA: Int = 4;
+    var colsA: Int = 2;
     def matrixA: Array[Float]({
         2.0, 8.0,
         5.0, 1.0,
@@ -17,8 +17,8 @@ func main() {
         8.0, 6.0
     });
 
-    def rowsB: Int = 3;
-    def colsB: Int = 2;
+    var rowsB: Int = 3;
+    var colsB: Int = 2;
     def matrixB: Array[Float]({
         10.0, 5.0,
         9.0, 9.0,
@@ -27,7 +27,7 @@ func main() {
 
     // 1. Allocate `ggml_context` to store tensor data
     // Calculate the size needed to allocate
-    def ctxSize: ArchWord = 0;
+    var ctxSize: ArchWord = 0;
     ctxSize += rowsA * colsA * getTypeSize(Type.F32); // tensor a (F32 = 4 bytes)
     ctxSize += rowsB * colsB * getTypeSize(Type.F32); // tensor b (F32 = 4 bytes)
     ctxSize += rowsA * rowsB * getTypeSize(Type.F32); // result (F32 = 4 bytes)
@@ -64,7 +64,7 @@ func main() {
     graph.print();
 
     // 4. Run the computation
-    def nThreads: Int = 1; // Number of threads to use for computation
+    var nThreads: Int = 1; // Number of threads to use for computation
     ctx.graphCompute(graph, nThreads);
 
     // 5. Retrieve results (output tensors)
@@ -74,8 +74,8 @@ func main() {
 
     // Note: Since we don't have direct access to tensor ne field yet,
     // we know the result dimensions are rowsB x rowsA (transposed)
-    def resultRows: Int = rowsB;
-    def resultCols: Int = rowsA;
+    var resultRows: Int = rowsB;
+    var resultCols: Int = rowsA;
 
     def i: Int;
     def j: Int;

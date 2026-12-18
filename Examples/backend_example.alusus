@@ -1,14 +1,14 @@
 import "Srl/Array";
 import "Srl/Memory";
 import "Apm";
-Apm.importPackage("Alusus/Ggml@0.2");
+Apm.importPackage("Alusus/Ggml@1.0");
 use Srl;
 use Ggml;
 
 func main() {
     // Initialize data of matrices to perform matrix multiplication
-    def rowsA: Int = 4;
-    def colsA: Int = 2;
+    var rowsA: Int = 4;
+    var colsA: Int = 2;
     def matrixA: Array[Float]({
         2.0, 8.0,
         5.0, 1.0,
@@ -16,8 +16,8 @@ func main() {
         8.0, 6.0
     });
 
-    def rowsB: Int = 3;
-    def colsB: Int = 2;
+    var rowsB: Int = 3;
+    var colsB: Int = 2;
     def matrixB: Array[Float]({
         10.0, 5.0,
         9.0, 9.0,
@@ -28,7 +28,7 @@ func main() {
     def backend: ref[Backend](Backend.vkInit(0));
 
     // Calculate the size needed to allocate
-    def ctxSize: ArchWord = 0;
+    var ctxSize: ArchWord = 0;
     ctxSize += 2 * getTensorOverhead(); // 2 tensors
     // no need to allocate anything else!
 
@@ -54,7 +54,7 @@ func main() {
 
     // Create a temporary context to build the graph
     // GGML_DEFAULT_GRAPH_SIZE is typically 2048
-    def graphSize: ArchWord = getTensorOverhead() * 2048 + getGraphOverhead();
+    var graphSize: ArchWord = getTensorOverhead() * 2048 + getGraphOverhead();
     def ctxCgraph: ref[Context](init(InitParams().{
         memSize = graphSize;
         memBuffer = 0;
@@ -75,7 +75,7 @@ func main() {
     allocr.allocGraph(gf);
 
     // 8. Run the computation
-    def nThreads: Int = 1; // Number of threads for multi-threading operations
+    var nThreads: Int = 1; // Number of threads for multi-threading operations
     if backend.isCpu {
         backend.cpuSetNThreads(nThreads);
     }
@@ -92,8 +92,8 @@ func main() {
     Console.print("Matrix multiplication result (transposed):\n[\n");
 
     // Note: The result dimensions are rowsB x rowsA (transposed)
-    def resultRows: Int = rowsB;
-    def resultCols: Int = rowsA;
+    var resultRows: Int = rowsB;
+    var resultCols: Int = rowsA;
 
     def i: Int;
     def j: Int;

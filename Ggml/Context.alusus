@@ -3,7 +3,7 @@
         @expname[ggml_new_tensor]
         handler this._newTensor(type: Int, nDims: Int, ne: ref[array[Int[64]]]): ref[Tensor];
         handler this.newTensor(type: Type, nDims: Int, ne: ref[array[Int[64]]]): ref[Tensor] {
-            return this.newTensor(type.val, nDims, ne);
+            return this._newTensor(type.val, nDims, ne);
         }
 
         @expname[ggml_new_tensor_1d]

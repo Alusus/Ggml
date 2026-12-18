@@ -8,7 +8,7 @@ Alusus language bindings for the [GGML](https://github.com/ggml-org/ggml) tensor
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Ggml@0.2");
+Apm.importPackage("Alusus/Ggml@1.0");
 use Ggml;
 ```
 

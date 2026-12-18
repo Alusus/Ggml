@@ -8,7 +8,7 @@
 
         func load(path: CharsPtr): ref[Reg] {
             def libPath: getThisSourceDirectory[];
-            def fullPath: String = String("./") + path;
+            var fullPath: String = String("./") + path;
             if Fs.exists(fullPath) return _load(fullPath);
             fullPath = String(libPath) + "../Bin/" + path;
             if not Fs.exists(fullPath) {
@@ -18,7 +18,7 @@
         }
 
         func load(path: CharsPtr, exePath: CharsPtr): ref[Reg] {
-            def fullPath: String = (String(exePath) + "/" + path).replace("//", "/");
+            var fullPath: String = (String(exePath) + "/" + path).replace("//", "/");
             if not Fs.exists(fullPath) {
                 System.fail(1, String("Lib not found: ") + path);
             }

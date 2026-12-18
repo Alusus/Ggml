@@ -3,7 +3,7 @@ import "Srl/String";
 import "Srl/Fs";
 import "ProcessExt";
 import "Apm";
-Apm.importPackage("Alusus/Sle@0.2", { "Srl/enums" });
+Apm.importPackage("Alusus/Sle@1.0", { "Srl/enums" });
 
 import "Bin/libggml-base.so.0";
 import "Bin/libggml.so.0";
