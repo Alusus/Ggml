@@ -22,15 +22,15 @@ import "Ggml/BackendBuffer";
 import "Ggml/Gallocr";
 
 @merge module Ggml {
-    func getBuildDependencies(): Array[String] {
+    func getBuildDependencies(): Srl.Array[Srl.String] {
         def sourceDir: getThisSourceDirectory[];
-        def deps: Array[String]({
-            String(sourceDir) + "Bin/libggml-base.so.0",
-            String(sourceDir) + "Bin/libggml.so.0",
-            String(sourceDir) + "Bin/libggml-cpu-x64.so"
+        def deps: Srl.Array[Srl.String]({
+            Srl.String(sourceDir) + "Bin/libggml-base.so.0",
+            Srl.String(sourceDir) + "Bin/libggml.so.0",
+            Srl.String(sourceDir) + "Bin/libggml-cpu-x64.so"
         });
         if Process.getOption({ "ggml_enable_vulkan", "ججمل_مكن_فلكان" }) == "1" {
-            deps.add(String(sourceDir) + "Bin/libggml-vulkan.so");
+            deps.add(Srl.String(sourceDir) + "Bin/libggml-vulkan.so");
         }
         return deps;
     }
